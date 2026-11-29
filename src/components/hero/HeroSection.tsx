@@ -35,21 +35,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] lg:min-h-screen bg-[#12372A] text-[#F8F5EC] overflow-hidden flex items-center pt-28 pb-20 lg:py-28"
+      className="relative min-h-[92vh] lg:min-h-screen bg-gradient-to-br from-[#071B14] via-[#12372A] to-[#0C291E] text-[#F8F5EC] overflow-hidden flex items-center pt-28 pb-20 lg:py-28"
     >
-      {/* Ambient background lighting and organic gradients with parallax */}
+      {/* Subtle atmospheric Indian farmland backdrop */}
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-[0.14] mix-blend-luminosity pointer-events-none scale-105"
+        style={{ backgroundImage: `url(${IMAGES.farmLandscape.url})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#071B14]/80 via-[#12372A]/65 to-[#071B14]/95 pointer-events-none" />
+
+      {/* Ambient background aurora lighting and organic gradients with parallax */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
           style={{ y: bgGlow1Y }}
-          className="absolute -top-[20%] -left-[10%] w-[650px] h-[650px] rounded-full bg-[#2E7D32]/25 blur-[130px]"
+          className="absolute -top-[20%] -left-[10%] w-[700px] h-[700px] rounded-full bg-[#2E7D32]/35 blur-[140px]"
         />
         <motion.div
           style={{ y: bgGlow2Y }}
-          className="absolute top-[35%] right-[-5%] w-[550px] h-[550px] rounded-full bg-[#E5A83B]/15 blur-[140px]"
+          className="absolute top-[25%] right-[-8%] w-[600px] h-[600px] rounded-full bg-[#E5A83B]/20 blur-[150px]"
         />
-        <div className="absolute bottom-[-10%] left-[30%] w-[450px] h-[450px] rounded-full bg-[#65A30D]/15 blur-[110px]" />
-        {/* Subtle grid pattern overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(rgba(248,245,236,0.04)_1px,transparent_1px)] [background-size:32px_32px] opacity-70" />
+        <div className="absolute bottom-[-12%] left-[28%] w-[500px] h-[500px] rounded-full bg-[#65A30D]/20 blur-[120px]" />
+        {/* Subtle luminous dot-matrix overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(248,245,236,0.06)_1px,transparent_1px)] [background-size:28px_28px] opacity-80" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">

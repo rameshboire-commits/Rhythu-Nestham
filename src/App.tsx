@@ -66,6 +66,11 @@ export function App() {
 
   useEffect(() => {
     loadProducts();
+    authAPI.syncSupabaseSession().then((user) => {
+      if (user) {
+        setCurrentUser(user);
+      }
+    });
   }, [loadProducts]);
 
   // Cart operations

@@ -6,28 +6,28 @@
  */
 
 export const IMAGES = {
-  // Hero section - High-end organic farm landscape with healthy green crops
+  // Hero section - Real Indian farmer in lush Telangana organic farmland
   heroOrganicFarm: {
-    url: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80",
+    url: "/images/hero-indian-farmer.jpg",
     fallback: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1600&q=80",
-    alt: "Lush green organic agricultural farm landscape with sustainable crop rows under morning sunlight",
-    credit: "Photo courtesy of Unsplash",
+    alt: "Smiling South Indian farmer holding a woven basket of fresh organic vegetables and paddy in Telangana farmland",
+    credit: "Rythu Nestham Field Photography",
   },
   heroFarmer: {
-    url: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80",
+    url: "/images/hero-indian-farmer.jpg",
     fallback: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1600&q=80",
-    alt: "Lush green organic agricultural farm landscape with sustainable crop rows under morning sunlight",
-    credit: "Photo courtesy of Unsplash",
+    alt: "Smiling South Indian farmer holding a woven basket of fresh organic vegetables and paddy in Telangana farmland",
+    credit: "Rythu Nestham Field Photography",
   },
 
   // Agricultural landscapes and farm life
   farmLandscape: {
-    url: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80",
-    alt: "Lush green agricultural fields with morning sunlight",
+    url: "/images/indian-farm-harvest.jpg",
+    alt: "Indian farmers harvesting lush green organic crops in terraced fields under morning sunlight",
   },
   terraceFarm: {
-    url: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=80",
-    alt: "Healthy fertile crop rows under sunny blue sky",
+    url: "/images/indian-farm-harvest.jpg",
+    alt: "Indian farmers working together in fertile green terraced crop rows",
   },
   harvestHands: {
     url: "https://images.unsplash.com/photo-1592417817098-8f3d6910985c?auto=format&fit=crop&w=1000&q=80",
@@ -113,23 +113,23 @@ export const IMAGES = {
   // Farmers and community members
   farmers: {
     ramesh: {
-      url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-      alt: "Ramesh Kumar smiling in rural farm landscape",
+      url: "/images/hero-indian-farmer.jpg",
+      alt: "Ramesh Kumar smiling in his organic Telangana farm",
     },
     lakshmi: {
-      url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-      alt: "Lakshmi Devi, organic horticulture grower",
+      url: "/images/farmer-lakshmi.jpg",
+      alt: "Lakshmi Devi, organic horticulture grower holding fresh produce",
     },
     venkat: {
-      url: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
-      alt: "Venkat Rao, native millet cultivator",
+      url: "/images/farmer-venkat.jpg",
+      alt: "Venkat Rao, native millet and paddy cultivator in rural India",
     },
     ananya: {
       url: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
       alt: "Ananya Sharma, conscious consumer and nutritionist",
     },
     kiran: {
-      url: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+      url: "/images/indian-farm-harvest.jpg",
       alt: "Kiran Patel, solar agricultural implement supplier",
     },
   },

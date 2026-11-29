@@ -193,6 +193,151 @@ export const authAPI = {
     }
     localStorage.removeItem(STORAGE_KEYS.USER);
   },
+
+  async loginWithGoogle(role: UserRole = 'consumer'): Promise<AuthUser | null> {
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: typeof window !== 'undefined' ? window.location.origin : undefined,
+          queryParams: { access_type: 'offline', prompt: 'consent' },
+        },
+      });
+      if (error) {
+        throw new Error(error.message || 'Google sign-in failed');
+      }
+      // Browser redirects to Google OAuth
+      return null;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 650));
+    const user: AuthUser = {
+      id: 'usr_google_' + Math.random().toString(36).slice(2, 9),
+      name: role === 'farmer' ? 'Ramesh Reddy' : role === 'supplier' ? 'Kiran Agro Tech' : 'Ananya Rao',
+      email: 'user@gmail.com',
+      phone: '+91 98765 43210',
+      role,
+      farmOrBusinessName: role === 'farmer' ? 'Godavari Natural Farm' : role === 'supplier' ? 'Kisan Solar & Drip' : undefined,
+      district: 'Hyderabad, Telangana',
+      isVerified: true,
+    };
+    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+    return user;
+  },
+
+  async sendPhoneOtp(phone: string): Promise<{ demoCode?: string; normalizedPhone: string }> {
+    const digits = phone.replace(/\D/g, '');
+    const normalizedPhone = phone.trim().startsWith('+')
+      ? phone.trim()
+      : digits.length === 10
+        ? `+91${digits}`
+        : `+${digits}`;
+
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.auth.signInWithOtp({ phone: normalizedPhone });
+      if (error) {
+        throw new Error(error.message || 'Could not send OTP to this phone number');
+      }
+      return { normalizedPhone };
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 550));
+    return { normalizedPhone, demoCode: '123456' };
+  },
+
+  async verifyPhoneOtp(
+    phone: string,
+    token: string,
+    role: UserRole = 'consumer',
+    fullName?: string
+  ): Promise<AuthUser> {
+    const digits = phone.replace(/\D/g, '');
+    const normalizedPhone = phone.trim().startsWith('+')
+      ? phone.trim()
+      : digits.length === 10
+        ? `+91${digits}`
+        : `+${digits}`;
+
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase.auth.verifyOtp({
+        phone: normalizedPhone,
+        token: token.trim(),
+        type: 'sms',
+      });
+      if (error || !data.user) {
+        throw new Error(error?.message || 'Invalid or expired OTP code');
+      }
+      const user: AuthUser = {
+        id: data.user.id,
+        name: fullName?.trim() || data.user.user_metadata?.full_name || 'Rythu Member',
+        email: data.user.email,
+        phone: data.user.phone || normalizedPhone,
+        role: (data.user.user_metadata?.role as UserRole) || role,
+        district: data.user.user_metadata?.district || 'Telangana',
+        isVerified: true,
+      };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+      return user;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 550));
+    if (token.trim().length < 4) {
+      throw new Error('Please enter the 6-digit OTP code');
+    }
+
+    const user: AuthUser = {
+      id: 'usr_otp_' + Math.random().toString(36).slice(2, 9),
+      name: fullName?.trim() || (role === 'farmer' ? 'Ramesh Kumar' : role === 'supplier' ? 'Srinivas Rao' : 'Priya Sharma'),
+      phone: normalizedPhone,
+      role,
+      district: 'Medak, Telangana',
+      isVerified: true,
+    };
+    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+    return user;
+  },
+
+  async sendMagicLink(email: string): Promise<void> {
+    if (isSupabaseConfigured) {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: email.trim(),
+        options: {
+          emailRedirectTo: typeof window !== 'undefined' ? window.location.origin : undefined,
+        },
+      });
+      if (error) {
+        throw new Error(error.message || 'Could not send magic link');
+      }
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 550));
+  },
+
+  async syncSupabaseSession(): Promise<AuthUser | null> {
+    if (!isSupabaseConfigured) return null;
+    try {
+      const { data } = await supabase.auth.getSession();
+      const supaUser = data.session?.user;
+      if (!supaUser) return null;
+      const user: AuthUser = {
+        id: supaUser.id,
+        name:
+          supaUser.user_metadata?.full_name ||
+          supaUser.user_metadata?.name ||
+          supaUser.email?.split('@')[0] ||
+          'Rythu Member',
+        email: supaUser.email,
+        phone: supaUser.phone || '',
+        role: (supaUser.user_metadata?.role as UserRole) || 'consumer',
+        district: supaUser.user_metadata?.district || 'Telangana',
+        isVerified: true,
+      };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+      return user;
+    } catch {
+      return null;
+    }
+  },
 };
 
 // ----------------------------------------------------------------------------
