@@ -21,6 +21,7 @@ import { AddProductModal } from './components/marketplace/AddProductModal';
 import { Newsletter } from './components/newsletter/Newsletter';
 import { Footer } from './components/layout/Footer';
 import { CartDrawer } from './components/cart/CartDrawer';
+import { LiveGpsTracker } from './components/tracking/LiveGpsTracker';
 
 import { Product, CartItem } from './lib/types';
 import { authAPI, AuthUser, productsAPI, isVerifiedProducer } from './lib/api';
@@ -150,6 +151,7 @@ export function App() {
         onOpenJoinModal={handleOpenJoinModal}
         onOpenAuthModal={handleOpenAuthModal}
         onOpenAddProduct={() => setIsAddProductOpen(true)}
+        onOpenLiveGps={() => scrollToSection('live-gps')}
         currentUser={currentUser}
         onLogout={handleLogout}
       />
@@ -193,6 +195,9 @@ export function App() {
           onOpenAddProduct={() => setIsAddProductOpen(true)}
           onOpenJoinModal={() => handleOpenJoinModal('farmer')}
         />
+
+        {/* 6.5 Live GPS Food & Delivery Tracking for Everyone */}
+        <LiveGpsTracker currentUser={currentUser} />
 
         {/* 7. Product Verification System */}
         <VerificationTimeline />

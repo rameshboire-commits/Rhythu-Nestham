@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, ShoppingBag, ArrowRight, UserPlus, LogIn, Sparkles, Sprout, User, LogOut, PlusCircle } from 'lucide-react';
+import { Menu, X, ShoppingBag, ArrowRight, UserPlus, LogIn, Sparkles, Sprout, User, LogOut, PlusCircle, Navigation } from 'lucide-react';
 import { BRAND, NAV_LINKS } from '../../lib/constants';
 import { Button } from '../common/Button';
 import { AuthUser, isVerifiedProducer } from '../../lib/api';
@@ -11,6 +11,7 @@ interface NavbarProps {
   onOpenJoinModal: (role?: 'consumer' | 'farmer' | 'supplier') => void;
   onOpenAuthModal: (mode: 'login' | 'register') => void;
   onOpenAddProduct?: () => void;
+  onOpenLiveGps?: () => void;
   currentUser?: AuthUser | null;
   onLogout?: () => void;
 }
@@ -21,6 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenJoinModal,
   onOpenAuthModal,
   onOpenAddProduct,
+  onOpenLiveGps,
   currentUser,
   onLogout,
 }) => {
@@ -153,6 +155,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Right Action Cluster */}
             <div className="flex items-center gap-2 sm:gap-3">
+              {/* Live GPS Tracking Quick Button */}
+              {onOpenLiveGps && (
+                <button
+                  type="button"
+                  onClick={onOpenLiveGps}
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#65A30D]/20 hover:bg-[#65A30D]/30 text-[#A3E635] border border-[#65A30D]/40 text-xs font-bold transition-all cursor-pointer"
+                  aria-label="Open Live GPS Food Tracker"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#A3E635] animate-ping" />
+                  <Navigation className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">Live GPS</span>
+                </button>
+              )}
+
               {/* Cart Button */}
               <button
                 type="button"
