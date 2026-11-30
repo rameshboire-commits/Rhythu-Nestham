@@ -6,6 +6,7 @@ import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 import { EASINGS } from '../../lib/animations';
 import { OTHER_FARMERS } from '../../lib/mockData';
+import { IMAGES } from '../../lib/images';
 
 interface FarmerSectionProps {
   onJoinFarmer: () => void;
@@ -20,7 +21,7 @@ const FEATURED_FARMER = {
   rating: 4.95,
   reviewsCount: 142,
   productsSoldCount: 1240,
-  image: 'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&w=800&q=80',
+  image: IMAGES.farmers.ramesh.url,
   verified: true,
   bio: 'Practicing chemical-free natural farming for over 14 years across 8 acres. Certified under PGS-India natural farming standards, utilizing jeevamrutha and multi-cropping.',
   experienceYears: 14,
@@ -75,7 +76,7 @@ export const FarmerSection: React.FC<FarmerSectionProps> = ({ onJoinFarmer }) =>
                 <img
                   src={FEATURED_FARMER.image}
                   alt={FEATURED_FARMER.name}
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105 will-change-transform"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105 will-change-transform"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#12372A]/90 via-[#12372A]/30 to-transparent" />
 
