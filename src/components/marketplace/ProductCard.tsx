@@ -4,6 +4,7 @@ import { ShoppingCart, Eye, MapPin, CheckCircle2, ShieldCheck, Clock, Sparkles }
 import { Product } from '../../lib/types';
 import { formatRupee } from '../../lib/utils';
 import { EASINGS } from '../../lib/animations';
+import { UserLocation, estimateDistanceFromLocation } from '../../lib/location';
 
 export interface ProductCardProps {
   product: Product;
@@ -11,6 +12,7 @@ export interface ProductCardProps {
   onAddToCart: (product: Product) => void;
   isInCart?: boolean;
   index?: number;
+  userLocation?: UserLocation | null;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
@@ -19,7 +21,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onAddToCart,
   isInCart = false,
   index = 0,
+  userLocation,
 }) => {
+  const distanceKm = estimateDistanceFromLocation(userLocation, product.location);
   const [justAdded, setJustAdded] = useState(false);
 
   // Short row-by-row stagger interval (Row 1: 0, 0.08, 0.16; Row 2: 0.05, 0.13, 0.21)
@@ -101,6 +105,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <span className="flex items-center gap-1 text-[11px]">
               <MapPin className="w-3 h-3 text-[#8B6F47]" />
               {product.location}
+              {distanceKm !== null && (
+                <span className="text-[#2E7D32] font-semibold">• ~{distanceKm} km</span>
+              )}
             </span>
           </div>
 

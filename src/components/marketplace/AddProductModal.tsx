@@ -4,7 +4,8 @@ import { Button } from '../common/Button';
 import { Input } from '../common/Input';
 import { Product } from '../../lib/types';
 import { productsAPI, AuthUser, isVerifiedProducer } from '../../lib/api';
-import { Sprout, CheckCircle2, Image as ImageIcon, Sparkles, ShieldCheck, Tag, MapPin, Calendar, Lock } from 'lucide-react';
+import { detectBrowserGpsLocation } from '../../lib/location';
+import { Sprout, CheckCircle2, Image as ImageIcon, Sparkles, ShieldCheck, Tag, MapPin, Calendar, Lock, Compass } from 'lucide-react';
 
 interface AddProductModalProps {
   isOpen: boolean;
@@ -272,6 +273,24 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               leftIcon={<MapPin className="w-4 h-4" />}
+              rightIcon={
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const gps = await detectBrowserGpsLocation();
+                      setLocation(gps.label);
+                    } catch {
+                      // keep existing location if GPS denied
+                    }
+                  }}
+                  className="text-[11px] font-bold text-[#2E7D32] hover:underline flex items-center gap-1 cursor-pointer"
+                  title="Detect farm GPS location"
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>GPS</span>
+                </button>
+              }
               placeholder="e.g. Medak, Telangana"
               required
             />

@@ -21,10 +21,11 @@ import { AddProductModal } from './components/marketplace/AddProductModal';
 import { Newsletter } from './components/newsletter/Newsletter';
 import { Footer } from './components/layout/Footer';
 import { CartDrawer } from './components/cart/CartDrawer';
-import { LiveGpsTracker } from './components/tracking/LiveGpsTracker';
+import { LocationModal } from './components/common/LocationModal';
 
 import { Product, CartItem } from './lib/types';
 import { authAPI, AuthUser, productsAPI, isVerifiedProducer } from './lib/api';
+import { UserLocation, getSavedLocation } from './lib/location';
 
 export function App() {
   // Authentication user state
@@ -47,6 +48,10 @@ export function App() {
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
 
   const [isAddProductOpen, setIsAddProductOpen] = useState(false);
+
+  // Consumer / Farmer GPS Location state
+  const [userLocation, setUserLocation] = useState<UserLocation | null>(() => getSavedLocation());
+  const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
 
   // Selected category state shared between CategoryGrid and MarketplaceSection
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -151,7 +156,8 @@ export function App() {
         onOpenJoinModal={handleOpenJoinModal}
         onOpenAuthModal={handleOpenAuthModal}
         onOpenAddProduct={() => setIsAddProductOpen(true)}
-        onOpenLiveGps={() => scrollToSection('live-gps')}
+        userLocation={userLocation}
+        onOpenLocationModal={() => setIsLocationModalOpen(true)}
         currentUser={currentUser}
         onLogout={handleLogout}
       />
@@ -192,12 +198,11 @@ export function App() {
           onAddToCart={handleAddToCart}
           cartProductIds={cartProductIds}
           currentUser={currentUser}
+          userLocation={userLocation}
+          onOpenLocationModal={() => setIsLocationModalOpen(true)}
           onOpenAddProduct={() => setIsAddProductOpen(true)}
           onOpenJoinModal={() => handleOpenJoinModal('farmer')}
         />
-
-        {/* 6.5 Live GPS Food & Delivery Tracking for Everyone */}
-        <LiveGpsTracker currentUser={currentUser} />
 
         {/* 7. Product Verification System */}
         <VerificationTimeline />
@@ -280,7 +285,15 @@ export function App() {
         currentUser={currentUser}
         onOpenJoinModal={() => handleOpenJoinModal('farmer')}
         defaultFarmerName={currentUser?.name || 'Ramesh Kumar'}
-        defaultLocation={currentUser?.district || 'Medak, Telangana'}
+        defaultLocation={userLocation?.label || currentUser?.district || 'Medak, Telangana'}
+      />
+
+      {/* Consumer & Farmer GPS Location Modal */}
+      <LocationModal
+        isOpen={isLocationModalOpen}
+        onClose={() => setIsLocationModalOpen(false)}
+        currentLocation={userLocation}
+        onSelectLocation={(loc) => setUserLocation(loc)}
       />
     </div>
   );

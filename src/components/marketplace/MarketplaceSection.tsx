@@ -4,9 +4,10 @@ import { SectionHeading } from '../common/SectionHeading';
 import { FilterPanel } from './FilterPanel';
 import { ProductCard } from './ProductCard';
 import { ProductQuickView } from './ProductQuickView';
-import { ShoppingBag, Sparkles, RefreshCw, Sprout, ShieldCheck, AlertCircle, Plus, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Sparkles, RefreshCw, Sprout, ShieldCheck, AlertCircle, Plus, ArrowRight, MapPin } from 'lucide-react';
 import { Button } from '../common/Button';
 import { AuthUser, isVerifiedProducer } from '../../lib/api';
+import { UserLocation } from '../../lib/location';
 
 interface MarketplaceSectionProps {
   products: Product[];
@@ -18,6 +19,8 @@ interface MarketplaceSectionProps {
   onAddToCart: (product: Product, quantity?: number) => void;
   cartProductIds: Set<string>;
   currentUser?: AuthUser | null;
+  userLocation?: UserLocation | null;
+  onOpenLocationModal?: () => void;
   onOpenAddProduct?: () => void;
   onOpenJoinModal?: () => void;
 }
@@ -32,6 +35,8 @@ export const MarketplaceSection: React.FC<MarketplaceSectionProps> = ({
   onAddToCart,
   cartProductIds,
   currentUser,
+  userLocation,
+  onOpenLocationModal,
   onOpenAddProduct,
   onOpenJoinModal,
 }) => {
@@ -119,6 +124,28 @@ export const MarketplaceSection: React.FC<MarketplaceSectionProps> = ({
           subtitle="Explore field-verified produce, heirloom pulses, and agricultural gear with authentic origin records. Filter by harvest status, price, location, and certification."
           align="center"
         />
+
+        {/* Consumer & Farmer GPS Location Bar */}
+        {onOpenLocationModal && (
+          <div className="mb-6 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#12372A]/12 shadow-xs">
+              <MapPin className="w-3.5 h-3.5 text-[#2E7D32]" />
+              <span className="text-[#66736A]">
+                Your Location:{' '}
+                <strong className="text-[#12372A]">
+                  {userLocation ? userLocation.label : 'Not set'}
+                </strong>
+              </span>
+              <button
+                type="button"
+                onClick={onOpenLocationModal}
+                className="text-[#2E7D32] font-bold hover:underline cursor-pointer ml-1"
+              >
+                {userLocation ? 'Change' : 'Detect GPS'}
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Dynamic Interactive Filter Panel (only shown when not in error or empty catalog) */}
         {products.length > 0 && (
@@ -304,6 +331,7 @@ export const MarketplaceSection: React.FC<MarketplaceSectionProps> = ({
                 key={product.id}
                 product={product}
                 index={idx}
+                userLocation={userLocation}
                 onAddToCart={(p) => onAddToCart(p, 1)}
                 onQuickView={(p) => setQuickViewProduct(p)}
                 isInCart={cartProductIds.has(product.id)}

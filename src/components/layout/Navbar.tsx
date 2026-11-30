@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, ShoppingBag, ArrowRight, UserPlus, LogIn, Sparkles, Sprout, User, LogOut, PlusCircle, Navigation } from 'lucide-react';
+import { Menu, X, ShoppingBag, ArrowRight, UserPlus, LogIn, Sparkles, Sprout, User, LogOut, PlusCircle, MapPin } from 'lucide-react';
 import { BRAND, NAV_LINKS } from '../../lib/constants';
 import { Button } from '../common/Button';
 import { AuthUser, isVerifiedProducer } from '../../lib/api';
+import { UserLocation } from '../../lib/location';
 
 interface NavbarProps {
   cartCount: number;
@@ -11,7 +12,8 @@ interface NavbarProps {
   onOpenJoinModal: (role?: 'consumer' | 'farmer' | 'supplier') => void;
   onOpenAuthModal: (mode: 'login' | 'register') => void;
   onOpenAddProduct?: () => void;
-  onOpenLiveGps?: () => void;
+  userLocation?: UserLocation | null;
+  onOpenLocationModal?: () => void;
   currentUser?: AuthUser | null;
   onLogout?: () => void;
 }
@@ -22,7 +24,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenJoinModal,
   onOpenAuthModal,
   onOpenAddProduct,
-  onOpenLiveGps,
+  userLocation,
+  onOpenLocationModal,
   currentUser,
   onLogout,
 }) => {
@@ -155,17 +158,19 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Right Action Cluster */}
             <div className="flex items-center gap-2 sm:gap-3">
-              {/* Live GPS Tracking Quick Button */}
-              {onOpenLiveGps && (
+              {/* Consumer / Farmer GPS Location Selector */}
+              {onOpenLocationModal && (
                 <button
                   type="button"
-                  onClick={onOpenLiveGps}
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#65A30D]/20 hover:bg-[#65A30D]/30 text-[#A3E635] border border-[#65A30D]/40 text-xs font-bold transition-all cursor-pointer"
-                  aria-label="Open Live GPS Food Tracker"
+                  onClick={onOpenLocationModal}
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F8F5EC] border border-white/15 text-xs font-semibold transition-all cursor-pointer max-w-[140px] sm:max-w-[175px]"
+                  aria-label="Set your GPS location"
+                  title={userLocation ? `${userLocation.label} (${userLocation.lat}, ${userLocation.lng})` : 'Set your GPS location'}
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#A3E635] animate-ping" />
-                  <Navigation className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Live GPS</span>
+                  <MapPin className="w-3.5 h-3.5 text-[#E5A83B] shrink-0" />
+                  <span className="truncate">
+                    {userLocation ? userLocation.label.split(',')[0] : 'Set GPS'}
+                  </span>
                 </button>
               )}
 
