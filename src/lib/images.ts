@@ -113,8 +113,8 @@ export const IMAGES = {
   // Farmers and community members
   farmers: {
     ramesh: {
-      url: "/images/hero-indian-farmer.jpg",
-      alt: "Ramesh Kumar smiling in his organic Telangana farm",
+      url: "/images/farmer-ramesh.jpg",
+      alt: "Ramesh Kumar, senior Indian organic farmer smiling in his Telangana farm",
     },
     lakshmi: {
       url: "/images/farmer-lakshmi.jpg",
